@@ -1,0 +1,775 @@
+<!DOCTYPE html><html class="scroll-smooth dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>CrissAssist — Technical and Digital Operations Virtual Assistant</title>
+<!-- Tailwind CSS Configuration & CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {darkMode: "class", theme: {extend: {colors: {primary: "#496174", "primary-container": "#a8c2d7", "on-primary": "#ffffff", "on-primary-container": "#375062", secondary: "#565f68", "secondary-container": "#dae3ee", "on-secondary": "#ffffff", tertiary: "#79573c", "tertiary-container": "#e2b695", background: "#faf9fa", surface: "#faf9fa", "surface-container": "#efedee", "surface-container-low": "#f5f3f4", "surface-container-high": "#e9e8e9", "surface-container-highest": "#e3e2e3", "on-surface": "#1b1c1d", "on-surface-variant": "#42474c", outline: "#73787c", "outline-variant": "#c3c7cc", "inverse-surface": "#303031", "inverse-on-surface": "#f2f0f1", "inverse-primary": "#b0cadf", error: "#ba1a1a", "on-error": "#ffffff", "error-container": "#ffdad6", "on-error-container": "#93000a", "primary-fixed": "#cce6fc", "primary-fixed-dim": "#b0cadf", "on-primary-fixed": "#011e2e", "on-primary-fixed-variant": "#314a5b", "secondary-fixed": "#dae3ee", "secondary-fixed-dim": "#bec7d1", "on-secondary-fixed": "#141d24", "on-secondary-fixed-variant": "#3f4850", "surface-tint": "#496174", "surface-dim": "#dbdada", "on-tertiary-fixed": "#2d1602", "tertiary-fixed-dim": "#eabe9c", "on-tertiary-fixed-variant": "#5f4027", "on-background": "#1b1c1d", "on-tertiary": "#ffffff", "tertiary-fixed": "#ffdcc3", "surface-bright": "#faf9fa", "surface-container-lowest": "#ffffff", "surface-variant": "#e3e2e3", "on-secondary-container": "#5c656e", "on-tertiary-container": "#66462c"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {"space-sm": "0.5rem", gutter: "1.5rem", margin: "2rem", "space-xs": "0.25rem", "space-md": "1rem", "space-xl": "2.5rem", "space-lg": "1.5rem"}, fontFamily: {"body-lg": ["Inter"], "headline-sm": ["Manrope"], "headline-md": ["Manrope"], "headline-lg": ["Manrope"], "headline-lg-mobile": ["Manrope"], "label-md": ["IBM Plex Mono"], "body-sm": ["Inter"], "label-lg": ["IBM Plex Mono"], "label-sm": ["IBM Plex Mono"], "headline-md-mobile": ["Manrope"], "body-md": ["Inter"]}, fontSize: {"body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}], "headline-sm": ["20px", {lineHeight: "28px", fontWeight: "600"}], "headline-md": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600"}], "headline-lg": ["40px", {lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "700"}], "headline-lg-mobile": ["28px", {lineHeight: "36px", letterSpacing: "-0.01em", fontWeight: "700"}], "label-md": ["11px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}], "body-sm": ["13px", {lineHeight: "20px", fontWeight: "400"}], "label-lg": ["13px", {lineHeight: "18px", letterSpacing: "0.05em", fontWeight: "500"}], "label-sm": ["10px", {lineHeight: "14px", letterSpacing: "0.05em", fontWeight: "400"}], "headline-md-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}], "body-md": ["15px", {lineHeight: "24px", fontWeight: "400"}]}}}}
+  </script>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    .material-symbols-filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .bg-grid-pattern {
+      background-image: radial-gradient(rgba(66, 107, 140, 0.1) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .dark .bg-grid-pattern {
+      background-image: radial-gradient(rgba(168, 194, 215, 0.1) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-primary-fixed selection:text-secondary">
+<!-- TOP FLOATING PILL NAVBAR -->
+<header class="sticky top-4 z-50 px-4">
+<div class="max-w-5xl mx-auto bg-white/95 dark:bg-inverse-surface/90 backdrop-blur-md border border-[#A8C2D7] shadow-lg rounded-full px-6 py-3 flex items-center justify-between" style="background: rgb(255, 255, 255);">
+<a class="flex items-center gap-space-sm group" href="#home">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-headline-sm font-extrabold shadow-sm group-hover:scale-105 transition-transform">
+<span class="text-on-primary text-sm">C</span>
+</div>
+<span class="text-headline-sm font-headline-sm font-extrabold text-primary dark:text-inverse-primary tracking-tight">
+<span class="text-secondary">Criss</span>Assist
+        </span>
+</a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-body-sm font-medium text-primary font-bold transition-colors" href="#home">Home</a>
+<a class="text-body-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors" href="#about">About</a>
+<a class="text-body-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors" href="#services">Services</a>
+<a class="text-body-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors" href="#process">Process</a>
+<a class="text-body-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors" href="#tools">Tools</a>
+<a class="text-body-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors" href="#quiz">Client Fit</a>
+<a class="text-body-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors" href="#contact">Contact</a>
+</nav>
+<div class="flex items-center gap-3">
+<a class="hidden sm:inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#A8C2D7]/30 hover:bg-[#A8C2D7]/50 border border-[#A8C2D7] text-secondary text-body-sm font-medium transition-all shadow-sm" href="#contact">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs">C</span>
+          Let's Talk
+        </a>
+<div class="relative group">
+<button aria-label="Toggle Theme" class="w-9 h-9 rounded-full bg-surface-container hover:bg-[#A8C2D7]/30 flex items-center justify-center text-secondary dark:text-inverse-on-surface transition-colors" id="theme-toggle">
+<span class="material-symbols-outlined text-lg" id="theme-icon">brightness_auto</span>
+</button>
+<div class="absolute right-0 top-11 px-2.5 py-1 bg-inverse-surface text-inverse-on-surface text-label-sm rounded shadow-md opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap" id="theme-tooltip">System Mode</div>
+</div>
+<button class="md:hidden p-1.5 text-secondary dark:text-inverse-on-surface rounded-lg hover:bg-[#A8C2D7]/30" id="mobile-menu-btn">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation Drawer -->
+</header>
+<!-- MAIN CONTENT CONTAINER -->
+<main id="home">
+<!-- HERO SECTION -->
+<section class="relative overflow-hidden pt-12 pb-24 md:pt-20 md:pb-32 bg-gradient-to-b from-primary-container/40 via-primary-container/10 to-background bg-grid-pattern" style="background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuB3UDqGxsvxxGlCqfZ5fStxWm8tgWvj29mn3alLy69F9f11PzdNyiJkYSmo4iMM4WJGl8kx8rb12yScfbi_ozLBP9CnHckDDWh5LoEYUa4cQ4fSID94fAEfev6RXztOc-bGJDe2svGIHymZFBlEB-glCA1RmqOKbMonQ0Cryew72kNw12RVCAMhtDOYTCe44Jqs6FjlPzoF8ESPaiv_zUgeY9EiMNtNkppsPGrn-_0ntahMN_P42zQr&quot;), radial-gradient(rgba(66, 107, 140, 0.1) 1px, transparent 1px); background-blend-mode: overlay; background-size: cover, 32px 32px; background-position: center center;">
+<!-- Radial Glow Background Effects -->
+<div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-tr from-primary-container/40 via-outline/20 to-transparent rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="max-w-6xl mx-auto px-gutter text-center space-y-8">
+<!-- Pill Tag -->
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface dark:bg-secondary border border-outline/50 text-secondary dark:text-inverse-on-surface text-label-lg font-label-lg shadow-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+            Available for Q2/Q3 Projects &amp; Retainers
+          </div>
+<!-- Main Headline -->
+<h1 class="font-headline-lg md:text-6xl text-headline-lg-mobile text-secondary dark:text-inverse-on-surface tracking-tight max-w-4xl mx-auto leading-tight">
+            Technical support and digital solutions, <span class="text-primary">thoughtfully delivered.</span>
+</h1>
+<!-- Subtitle -->
+<p class="font-body-lg text-on-surface-variant max-w-2xl mx-auto">
+            CrissAssist provides thoughtful technical and digital operations support, helping businesses organize workflows, handle technical tasks, and build practical digital solutions with absolute calm and precision.
+          </p>
+<!-- CTAs -->
+<div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+<a class="px-7 py-3.5 rounded-xl bg-primary text-on-primary font-medium text-body-md hover:bg-primary/90 active:scale-95 transition-all shadow-md flex items-center gap-2" href="#contact">
+              Let's Work Together
+              <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+<a class="px-7 py-3.5 rounded-xl bg-surface border border-outline text-secondary font-medium text-body-md hover:bg-primary-container/20 transition-all shadow-sm" href="#services">
+              Explore Services
+            </a>
+</div>
+<!-- Trusted Brands / Subheader Info -->
+<div class="pt-12">
+<p class="text-label-sm text-secondary/70 tracking-wider uppercase mb-6 font-semibold">Brands &amp; Teams We've Supported</p>
+<div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-80 hover:opacity-100 transition-all">
+<div class="flex items-center gap-2 font-bold font-headline-sm text-secondary"><span class="material-symbols-outlined text-primary">hub</span> FlowScale</div>
+<div class="flex items-center gap-2 font-bold font-headline-sm text-secondary"><span class="material-symbols-outlined text-primary">code</span> CodeCraft</div>
+<div class="flex items-center gap-2 font-bold font-headline-sm text-secondary"><span class="material-symbols-outlined text-primary">bolt</span> Zapify</div>
+<div class="flex items-center gap-2 font-bold font-headline-sm text-secondary"><span class="material-symbols-outlined text-primary">dns</span> CloudStack</div>
+</div>
+</div>
+<!-- Floating Interactive Widget Container -->
+<div class="pt-16 max-w-3xl mx-auto">
+<div class="bg-surface/90 backdrop-blur-md border border-outline rounded-2xl p-6 shadow-2xl space-y-6 text-left relative">
+<div class="flex items-center justify-between border-b border-outline/40 pb-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-error inline-block"></span>
+<span class="w-3 h-3 rounded-full bg-primary-container inline-block"></span>
+<span class="w-3 h-3 rounded-full bg-primary inline-block"></span>
+</div>
+<span class="font-label-md text-on-surface-variant">criss-assist-ops.exe</span>
+</div>
+<!-- Active Task Stream Card -->
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline/40 space-y-3">
+<div class="flex items-center justify-between">
+<span class="text-label-md text-primary font-bold">LIVE TASK QUEUE</span>
+<span class="px-2.5 py-0.5 bg-primary-container text-secondary rounded-full text-label-sm font-bold">Active</span>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between text-body-sm bg-surface p-3 rounded-lg border border-outline/30">
+<span class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+                    Automated Zapier Webhook sync
+                  </span>
+<span class="text-label-sm text-secondary/60">Done</span>
+</div>
+<div class="flex items-center justify-between text-body-sm bg-surface p-3 rounded-lg border border-outline/30">
+<span class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-primary text-base">pending</span>
+                    Client Dashboard Redesign
+                  </span>
+<span class="text-label-sm text-primary font-bold">In Progress</span>
+</div>
+</div>
+</div>
+<!-- Mini Metrics Widget -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="bg-secondary text-on-secondary p-4 rounded-xl">
+<div class="text-label-sm opacity-80">EFFICIENCY GAIN</div>
+<div class="font-headline-sm text-2xl font-bold mt-1 text-on-secondary">+42.5%</div>
+<div class="text-label-sm opacity-90 mt-1">Avg. workflow speedup</div>
+</div>
+<div class="bg-surface p-4 rounded-xl border border-outline/40">
+<div class="text-label-sm text-on-surface-variant">SYSTEM STATUS</div>
+<div class="font-headline-sm text-2xl font-bold text-secondary mt-1">99.9%</div>
+<div class="text-label-sm text-primary mt-1 font-bold">All ops nominal</div>
+</div>
+</div>
+<div class="text-center pt-2">
+<span class="text-label-sm text-secondary/70">Powered by meticulous human oversight &amp; clean code.</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ABOUT SECTION -->
+<section class="py-20 bg-surface border-y border-outline/40" id="about">
+<div class="max-w-7xl mx-auto px-gutter">
+<div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+<span class="text-label-lg font-label-lg text-primary uppercase tracking-wider">About CrissAssist</span>
+<h2 class="font-headline-md md:text-headline-md text-headline-md-mobile text-secondary">
+            Thoughtful support, backed by technical understanding.
+          </h2>
+<p class="font-body-lg text-on-surface-variant">
+            In a fast-paced digital landscape, operational friction drains your energy. CrissAssist acts as your calm, reliable partner to stabilize, streamline, and scale your day-to-day digital operations.
+          </p>
+</div>
+<!-- Three Brand Principles Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Principle 1: Calm -->
+<div class="bg-background border border-outline/60 rounded-xl p-8 space-y-4 hover:border-primary transition-colors group">
+<div class="w-12 h-12 rounded-lg bg-primary-container text-secondary flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">spa</span>
+</div>
+<h3 class="font-headline-sm text-secondary text-xl">Calm</h3>
+<p class="text-body-md text-on-surface-variant">
+              Bringing clarity to complex technical chaos. We approach every troubleshooting session and process bottleneck with steady reassurance and structured problem-solving.
+            </p>
+</div>
+<!-- Principle 2: Precise -->
+<div class="bg-background border border-outline/60 rounded-xl p-8 space-y-4 hover:border-primary transition-colors group">
+<div class="w-12 h-12 rounded-lg bg-primary-container text-secondary flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">architecture</span>
+</div>
+<h3 class="font-headline-sm text-secondary text-xl">Precise</h3>
+<p class="text-body-md text-on-surface-variant">
+              Meticulous attention to detail in every script, spreadsheet formula, and client communication. No loose ends, no half-measures—just clean, exact execution.
+            </p>
+</div>
+<!-- Principle 3: Reliable -->
+<div class="bg-background border border-outline/60 rounded-xl p-8 space-y-4 hover:border-primary transition-colors group">
+<div class="w-12 h-12 rounded-lg bg-primary-container text-secondary flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-2xl">verified</span>
+</div>
+<h3 class="font-headline-sm text-secondary text-xl">Reliable</h3>
+<p class="text-body-md text-on-surface-variant">
+              Consistent follow-through you can bank on. Deadlines are respected, communication is proactive, and your digital infrastructure is maintained with unwavering dependability.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- SERVICES SECTION -->
+<section class="py-20 bg-background" id="services">
+<div class="max-w-7xl mx-auto px-gutter">
+<div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+<span class="text-label-lg font-label-lg text-primary uppercase tracking-wider">Expertise &amp; Capabilities</span>
+<h2 class="font-headline-md md:text-headline-md text-headline-md-mobile text-secondary">
+            Core Digital Operations &amp; Technical Services
+          </h2>
+<p class="font-body-lg text-on-surface-variant">
+            Tailored support pillars designed to unburden founders, executives, and growing teams.
+          </p>
+</div>
+<!-- 3 Cards Bento Layout -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Service Card 1 -->
+<div class="bg-surface border border-outline rounded-xl p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow group">
+<div class="space-y-6">
+<div class="w-14 h-14 rounded-xl bg-primary-container text-secondary flex items-center justify-center group-hover:rotate-6 transition-transform">
+<span class="material-symbols-outlined text-3xl">support_agent</span>
+</div>
+<h3 class="font-headline-sm text-xl text-secondary">Technical Support</h3>
+<p class="text-body-md text-on-surface-variant">
+                Reliable tier-1/tier-2 troubleshooting, software stack maintenance, SaaS configuration, and prompt user assistance to keep your daily operations running without interruption.
+              </p>
+<ul class="space-y-2 pt-2 text-body-sm text-secondary">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check</span> SaaS tool administration &amp; onboarding
+                </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check</span> Helpdesk &amp; ticketing triage
+                </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check</span> Routine security &amp; backup audits
+                </li>
+</ul>
+</div>
+<div class="pt-8">
+<a class="inline-flex items-center gap-2 text-primary font-medium hover:underline text-body-sm" href="#contact">
+                Inquire about Technical Support <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Service Card 2 -->
+<div class="bg-surface border border-outline rounded-xl p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow group">
+<div class="space-y-6">
+<div class="w-14 h-14 rounded-xl bg-primary-container text-secondary flex items-center justify-center group-hover:rotate-6 transition-transform">
+<span class="material-symbols-outlined text-3xl">hub</span>
+</div>
+<h3 class="font-headline-sm text-xl text-secondary">Workflow Automation</h3>
+<p class="text-body-md text-on-surface-variant">
+                Eliminate repetitive data entry and human error by connecting your favorite apps with custom Zapier, Make, and API integrations that save hours every single week.
+              </p>
+<ul class="space-y-2 pt-2 text-body-sm text-secondary">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check</span> Custom Zapier / Make scenarios
+                </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check</span> CRM &amp; database synchronization
+                </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check</span> Automated client onboarding flows
+                </li>
+</ul>
+</div>
+<div class="pt-8">
+<a class="inline-flex items-center gap-2 text-primary font-medium hover:underline text-body-sm" href="#contact">
+                Automate Your Workflows <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Service Card 3 -->
+<div class="bg-surface border border-outline rounded-xl p-8 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow group">
+<div class="space-y-6">
+<div class="w-14 h-14 rounded-xl bg-primary-container text-secondary flex items-center justify-center group-hover:rotate-6 transition-transform">
+<span class="material-symbols-outlined text-3xl">code</span>
+</div>
+<h3 class="font-headline-sm text-xl text-secondary">Website Development</h3>
+<p class="text-body-md text-on-surface-variant">
+                Clean, responsive, lightning-fast landing pages, portfolio sites, and functional web interfaces built with modern HTML/CSS, Tailwind, and lightweight CMS solutions.
+              </p>
+<ul class="space-y-2 pt-2 text-body-sm text-secondary">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check</span> Responsive landing page creation
+                </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check</span> Speed &amp; accessibility optimization
+                </li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">check</span> Content updates &amp; site maintenance
+                </li>
+</ul>
+</div>
+<div class="pt-8">
+<a class="inline-flex items-center gap-2 text-primary font-medium hover:underline text-body-sm" href="#contact">
+                Build Your Web Presence <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- WORK PROCESS TIMELINE SECTION -->
+<section class="py-20 bg-surface border-y border-outline/40" id="process">
+<div class="max-w-7xl mx-auto px-gutter">
+<div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+<span class="text-label-lg font-label-lg text-primary uppercase tracking-wider">Engagement Workflow</span>
+<h2 class="font-headline-md md:text-headline-md text-headline-md-mobile text-secondary">
+            How We Collaborate Together
+          </h2>
+<p class="font-body-lg text-on-surface-variant">
+            A transparent, 4-stage methodology designed to eliminate guesswork and ensure seamless project delivery.
+          </p>
+</div>
+<!-- 4 Stages Timeline Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Stage 01 -->
+<div class="bg-background border border-outline/60 rounded-xl p-6 relative space-y-4 shadow-sm">
+<div class="text-label-lg text-primary font-bold">01</div>
+<h3 class="font-headline-sm text-secondary text-lg">Discover</h3>
+<p class="text-body-sm text-on-surface-variant">
+              We audit your current tools, workflows, and pain points during an initial discovery call to pinpoint high-impact opportunities.
+            </p>
+</div>
+<!-- Stage 02 -->
+<div class="bg-background border border-outline/60 rounded-xl p-6 relative space-y-4 shadow-sm">
+<div class="text-label-lg text-primary font-bold">02</div>
+<h3 class="font-headline-sm text-secondary text-lg">Plan</h3>
+<p class="text-body-sm text-on-surface-variant">
+              We deliver a clear scope of work, milestone timeline, and recommended toolchain architectures before touching a single line of code.
+            </p>
+</div>
+<!-- Stage 03 -->
+<div class="bg-background border border-outline/60 rounded-xl p-6 relative space-y-4 shadow-sm">
+<div class="text-label-lg text-primary font-bold">03</div>
+<h3 class="font-headline-sm text-secondary text-lg">Execute</h3>
+<p class="text-body-sm text-on-surface-variant">
+              Rigorous, precise implementation of automations, support systems, or web solutions with regular async progress updates.
+            </p>
+</div>
+<!-- Stage 04 -->
+<div class="bg-background border border-outline/60 rounded-xl p-6 relative space-y-4 shadow-sm">
+<div class="text-label-lg text-primary font-bold">04</div>
+<h3 class="font-headline-sm text-secondary text-lg">Review</h3>
+<p class="text-body-sm text-on-surface-variant">
+              Final testing, client walkthrough, documentation handover, and ongoing retainer support options to keep everything humming.
+            </p>
+</div>
+</div>
+</div>
+</section>
+<!-- TOOLCHAIN SECTION -->
+<section class="py-20 bg-background" id="tools">
+<div class="max-w-7xl mx-auto px-gutter">
+<div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+<span class="text-label-lg font-label-lg text-primary uppercase tracking-wider">Technical Proficiency</span>
+<h2 class="font-headline-md md:text-headline-md text-headline-md-mobile text-secondary">
+            The CrissAssist Toolchain
+          </h2>
+<p class="font-body-lg text-on-surface-variant">
+            Tested, enterprise-grade software and platforms mastered to streamline your operations.
+          </p>
+</div>
+<!-- Categorized Tools Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Category 1 -->
+<div class="bg-surface border border-outline rounded-xl p-6 space-y-4">
+<h3 class="font-headline-sm text-secondary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">code</span> Development
+            </h3>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">HTML5 / CSS3</span>
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">JavaScript</span>
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">Tailwind CSS</span>
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">Git &amp; GitHub</span>
+</div>
+</div>
+<!-- Category 2 -->
+<div class="bg-surface border border-outline rounded-xl p-6 space-y-4">
+<h3 class="font-headline-sm text-secondary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">bolt</span> Automation &amp; Data
+            </h3>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">Zapier</span>
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">Make.com</span>
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">Airtable</span>
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">Google Sheets / Apps Script</span>
+</div>
+</div>
+<!-- Category 3 -->
+<div class="bg-surface border border-outline rounded-xl p-6 space-y-4">
+<h3 class="font-headline-sm text-secondary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">groups</span> Collaboration
+            </h3>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">Slack</span>
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">Notion</span>
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">Asana / Trello</span>
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">Loom</span>
+</div>
+</div>
+<!-- Category 4 -->
+<div class="bg-surface border border-outline rounded-xl p-6 space-y-4">
+<h3 class="font-headline-sm text-secondary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">settings_suggest</span> Technical Operations
+            </h3>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">Zendesk / Intercom</span>
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">Stripe Billing</span>
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">DNS &amp; Domain Mgmt</span>
+</div>
+</div>
+<!-- Category 5 -->
+<div class="bg-surface border border-outline rounded-xl p-6 space-y-4">
+<h3 class="font-headline-sm text-secondary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">dns</span> Environments
+            </h3>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">WordPress / Webflow</span>
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">Vercel / Netlify</span>
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">Google Workspace Admin</span>
+</div>
+</div>
+<!-- Category 6 -->
+<div class="bg-surface border border-outline rounded-xl p-6 space-y-4">
+<h3 class="font-headline-sm text-secondary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">psychology</span> AI-Assisted
+            </h3>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">Claude &amp; ChatGPT Prompting</span>
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">AI Content Structuring</span>
+<span class="px-3 py-1 bg-primary-container/20 text-secondary text-label-lg rounded-lg border border-outline/40">Workflow Prompt Engineering</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CLIENT-FIT QUIZ SECTION -->
+<section class="py-20 bg-surface border-y border-outline/40" id="quiz">
+<div class="max-w-4xl mx-auto px-gutter">
+<div class="text-center space-y-4 mb-12">
+<span class="text-label-lg font-label-lg text-primary uppercase tracking-wider">Interactive Assessment</span>
+<h2 class="font-headline-md md:text-headline-md text-headline-md-mobile text-secondary">
+            Find Your Ideal Support Package
+          </h2>
+<p class="font-body-lg text-on-surface-variant">
+            Answer 3 quick questions to discover which CrissAssist service tier fits your current operational needs.
+          </p>
+</div>
+<!-- Quiz Container Card -->
+<div class="bg-background border border-outline rounded-xl p-8 shadow-sm">
+<!-- Progress Bar -->
+<div class="w-full bg-primary-container/30 h-2 rounded-full mb-8 overflow-hidden">
+<div class="bg-primary h-full w-1/3 transition-all duration-300" id="quiz-progress"></div>
+</div>
+<!-- Step 1 -->
+<div class="quiz-step space-y-6" id="quiz-step-1">
+<div class="flex justify-between items-center">
+<span class="text-label-lg text-primary font-bold">QUESTION 1 OF 3</span>
+<span class="text-label-sm text-secondary/60">Step 1</span>
+</div>
+<h3 class="font-headline-sm text-xl text-secondary">What is your primary operational bottleneck right now?</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 p-4 rounded-lg bg-surface border border-outline/60 cursor-pointer hover:border-primary transition-colors">
+<input class="text-primary focus:ring-primary" name="q1" type="radio" value="support">
+<span class="text-body-md text-secondary">Handling daily technical support tickets, customer inquiries, and SaaS maintenance.</span>
+</label>
+<label class="flex items-center gap-3 p-4 rounded-lg bg-surface border border-outline/60 cursor-pointer hover:border-primary transition-colors">
+<input class="text-primary focus:ring-primary" name="q1" type="radio" value="automation">
+<span class="text-body-md text-secondary">Manual data entry and disconnected apps causing repetitive administrative drag.</span>
+</label>
+<label class="flex items-center gap-3 p-4 rounded-lg bg-surface border border-outline/60 cursor-pointer hover:border-primary transition-colors">
+<input class="text-primary focus:ring-primary" name="q1" type="radio" value="web">
+<span class="text-body-md text-secondary">Needing a professional landing page or website built/updated quickly and cleanly.</span>
+</label>
+</div>
+<div class="flex justify-end pt-4">
+<button class="px-6 py-2.5 rounded-lg bg-primary text-on-primary font-medium text-body-md hover:bg-primary/90 transition-all" onclick="nextQuizStep(2)">
+                Next Step
+              </button>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="quiz-step hidden space-y-6" id="quiz-step-2">
+<div class="flex justify-between items-center">
+<span class="text-label-lg text-primary font-bold">QUESTION 2 OF 3</span>
+<span class="text-label-sm text-secondary/60">Step 2</span>
+</div>
+<h3 class="font-headline-sm text-xl text-secondary">What is your preferred working cadence?</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 p-4 rounded-lg bg-surface border border-outline/60 cursor-pointer hover:border-primary transition-colors">
+<input class="text-primary focus:ring-primary" name="q2" type="radio" value="retainer">
+<span class="text-body-md text-secondary">Ongoing monthly retainer for continuous peace of mind and weekly support hours.</span>
+</label>
+<label class="flex items-center gap-3 p-4 rounded-lg bg-surface border border-outline/60 cursor-pointer hover:border-primary transition-colors">
+<input class="text-primary focus:ring-primary" name="q2" type="radio" value="project">
+<span class="text-body-md text-secondary">Fixed-scope project delivery (e.g. build an automation or setup a website).</span>
+</label>
+<label class="flex items-center gap-3 p-4 rounded-lg bg-surface border border-outline/60 cursor-pointer hover:border-primary transition-colors">
+<input class="text-primary focus:ring-primary" name="q2" type="radio" value="audit">
+<span class="text-body-md text-secondary">One-time operational audit and cleanup consultation.</span>
+</label>
+</div>
+<div class="flex justify-between pt-4">
+<button class="px-6 py-2.5 rounded-lg border border-outline text-secondary font-medium text-body-md hover:bg-primary-container/20 transition-all" onclick="prevQuizStep(1)">
+                Back
+              </button>
+<button class="px-6 py-2.5 rounded-lg bg-primary text-on-primary font-medium text-body-md hover:bg-primary/90 transition-all" onclick="nextQuizStep(3)">
+                See Result
+              </button>
+</div>
+</div>
+<!-- Step 3 (Result) -->
+<div class="quiz-step hidden space-y-6 text-center" id="quiz-step-3">
+<div class="w-16 h-16 rounded-2xl bg-primary-container text-secondary flex items-center justify-center mx-auto">
+<span class="material-symbols-outlined text-3xl">recommend</span>
+</div>
+<div class="space-y-2">
+<span class="text-label-lg text-primary font-bold">RECOMMENDED MATCH</span>
+<h3 class="font-headline-md text-2xl text-secondary" id="quiz-result-title">CrissAssist Dedicated Retainer</h3>
+<p class="text-body-lg text-on-surface-variant max-w-xl mx-auto" id="quiz-result-desc">
+                Based on your needs, a custom support package combining Technical Support and Workflow Automation will eliminate your operational friction completely.
+              </p>
+</div>
+<div class="pt-4 flex flex-wrap justify-center gap-4">
+<a class="px-6 py-3 rounded-lg bg-primary text-on-primary font-medium text-body-md hover:bg-primary/90 transition-all shadow-md" href="#contact">
+                Book Consultation with this Package
+              </a>
+<button class="px-6 py-3 rounded-lg border border-outline text-secondary font-medium text-body-md hover:bg-primary-container/20 transition-all" onclick="resetQuiz()">
+                Retake Quiz
+              </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CONTACT SECTION -->
+<section class="py-20 bg-background" id="contact">
+<div class="max-w-7xl mx-auto px-gutter grid grid-cols-1 md:grid-cols-12 gap-12">
+<!-- Contact Info -->
+<div class="md:col-span-5 space-y-6">
+<span class="text-label-lg font-label-lg text-primary uppercase tracking-wider">Get in Touch</span>
+<h2 class="font-headline-md md:text-headline-md text-headline-md-mobile text-secondary">
+            Let's discuss your operational needs.
+          </h2>
+<p class="font-body-lg text-on-surface-variant">
+            Whether you need a reliable technical assistant for ongoing support or a specific workflow automation built out, let's start a conversation.
+          </p>
+<div class="space-y-4 pt-4">
+<div class="flex items-center gap-3 text-body-md text-secondary">
+<div class="w-10 h-10 rounded-lg bg-primary-container/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div>
+<div class="text-label-sm text-secondary/60">DIRECT EMAIL</div>
+<div class="font-medium text-secondary">contact@crissassist.example</div>
+</div>
+</div>
+<div class="flex items-center gap-3 text-body-md text-secondary">
+<div class="w-10 h-10 rounded-lg bg-primary-container/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<div class="text-label-sm text-secondary/60">RESPONSE TIME</div>
+<div class="font-medium text-secondary">Within 24 business hours</div>
+</div>
+</div>
+<div class="flex items-center gap-3 text-body-md text-secondary">
+<div class="w-10 h-10 rounded-lg bg-primary-container/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">public</span>
+</div>
+<div>
+<div class="text-label-sm text-secondary/60">OPERATING MODEL</div>
+<div class="font-medium text-secondary">Fully Remote &amp; Async Friendly</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Contact Form Card -->
+<div class="md:col-span-7">
+<div class="bg-surface border border-outline rounded-xl p-8 shadow-sm relative">
+<form class="space-y-6" id="contact-form" onsubmit="handleContactSubmit(event)">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block text-label-lg font-label-lg text-secondary">Your Name *</label>
+<input class="w-full px-4 py-3 rounded-lg bg-background border border-outline text-secondary focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="name" placeholder="Jane Doe" required="" type="text">
+</div>
+<div class="space-y-2">
+<label class="block text-label-lg font-label-lg text-secondary">Email Address *</label>
+<input class="w-full px-4 py-3 rounded-lg bg-background border border-outline text-secondary focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="email" placeholder="jane@company.com" required="" type="email">
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-label-lg font-label-lg text-secondary">Service Area of Interest</label>
+<select class="w-full px-4 py-3 rounded-lg bg-background border border-outline text-secondary focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="service-interest">
+<option>Technical Support</option>
+<option>Workflow Automation</option>
+<option>Website Development</option>
+<option>Dedicated Monthly Retainer</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="block text-label-lg font-label-lg text-secondary">Project Details / Message *</label>
+<textarea class="w-full px-4 py-3 rounded-lg bg-background border border-outline text-secondary focus:border-primary focus:ring-1 focus:ring-primary transition-all" id="message" placeholder="Tell me a bit about your current operations and what you're looking to achieve..." required="" rows="4"></textarea>
+</div>
+<button class="w-full py-3.5 px-6 rounded-lg bg-primary text-on-primary font-medium text-body-md hover:bg-primary/90 active:scale-95 transition-all shadow-md flex items-center justify-center gap-2" type="submit">
+                Send Message
+                <span class="material-symbols-outlined text-sm">send</span>
+</button>
+</form>
+<!-- Demo Confirmation Message Banner -->
+<div class="hidden absolute inset-0 bg-surface/95 backdrop-blur-md rounded-xl p-8 flex flex-col items-center justify-center text-center space-y-4" id="form-success-msg">
+<div class="w-16 h-16 rounded-full bg-primary-container text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">check</span>
+</div>
+<h3 class="font-headline-sm text-2xl text-secondary">Thank you for reaching out!</h3>
+<p class="text-body-lg text-on-surface-variant max-w-md">
+                This is a portfolio demo, so your message has not been sent or saved. Feel free to explore further!
+              </p>
+<button class="px-6 py-2.5 rounded-lg bg-primary text-on-primary font-medium text-body-md hover:bg-primary/90 transition-all" onclick="resetContactForm()">
+                Send Another Message
+              </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FOOTER -->
+<footer class="bg-surface border-t border-outline/40">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-gutter py-margin max-w-7xl mx-auto gap-space-md">
+<!-- Brand & Tagline -->
+<div class="space-y-2 text-center md:text-left">
+<div class="flex items-center justify-center md:justify-start gap-space-sm">
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary tracking-tight">
+            CrissAssist
+          </span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Thoughtful support. Exceptional execution.</p>
+<p class="text-label-sm text-secondary/60">Professional Digital Operations &amp; Technical Virtual Assistant</p>
+</div>
+<!-- Quick Nav Links & Social -->
+<div class="flex flex-wrap items-center justify-center gap-6 text-body-sm">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#about">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#services">Services</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#process">Process</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#tools">Tools</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1" href="https://www.facebook.com/people/CrissAssist/61596587503752/" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-base">public</span> Facebook
+        </a>
+</div>
+<!-- Copyright -->
+<div class="text-label-sm text-on-surface-variant text-center md:text-right">
+        © <span id="dynamic-year">2026</span> CrissAssist. All rights reserved. Professional Digital Operations.
+      </div>
+</div>
+</footer>
+<!-- JAVASCRIPT FOR INTERACTIVITY -->
+<script>
+    document.getElementById('dynamic-year').textContent = new Date().getFullYear();
+
+    const mobileMenu = document.getElementById('mobile-menu');
+    function toggleMobileMenu() {
+      mobileMenu.classList.toggle('hidden');
+    }
+    document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+    const themes = ['light', 'dark', 'system'];
+    let currentThemeIndex = 2;
+
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const themeTooltip = document.getElementById('theme-tooltip');
+
+    function applyTheme(mode) {
+      const htmlEl = document.documentElement;
+      if (mode === 'dark') {
+        htmlEl.classList.add('dark');
+        themeIcon.textContent = 'dark_mode';
+        themeTooltip.textContent = 'Dark Mode';
+      } else if (mode === 'light') {
+        htmlEl.classList.remove('dark');
+        themeIcon.textContent = 'light_mode';
+        themeTooltip.textContent = 'Light Mode';
+      } else {
+        themeIcon.textContent = 'brightness_auto';
+        themeTooltip.textContent = 'System Mode';
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          htmlEl.classList.add('dark');
+        } else {
+          htmlEl.classList.remove('dark');
+        }
+      }
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+      const mode = themes[currentThemeIndex];
+      localStorage.setItem('crissassist_theme', mode);
+      applyTheme(mode);
+    });
+
+    const savedTheme = localStorage.getItem('crissassist_theme');
+    if (savedTheme) {
+      currentThemeIndex = themes.indexOf(savedTheme);
+      if (currentThemeIndex === -1) currentThemeIndex = 2;
+      applyTheme(savedTheme);
+    } else {
+      applyTheme('system');
+    }
+
+    function nextQuizStep(step) {
+      document.querySelectorAll('.quiz-step').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`quiz-step-${step}`).classList.remove('hidden');
+      
+      const progressBar = document.getElementById('quiz-progress');
+      if (step === 2) progressBar.style.width = '66%';
+      if (step === 3) {
+        progressBar.style.width = '100%';
+        const selectedQ1 = document.querySelector('input[name="q1"]:checked');
+        const resultTitle = document.getElementById('quiz-result-title');
+        const resultDesc = document.getElementById('quiz-result-desc');
+
+        if (selectedQ1 && selectedQ1.value === 'support') {
+          resultTitle.textContent = 'CrissAssist Technical Support Retainer';
+          resultDesc.textContent = 'Your operations will thrive with dedicated Tier-1/Tier-2 helpdesk management, SaaS upkeep, and reliable troubleshooting hours.';
+        } else if (selectedQ1 && selectedQ1.value === 'automation') {
+          resultTitle.textContent = 'Workflow Automation & Integration Sprint';
+          resultDesc.textContent = 'You need custom Zapier/Make workflows and database syncing to eliminate repetitive data entry and save 10+ hours a week.';
+        } else {
+          resultTitle.textContent = 'Website Development & Design Package';
+          resultDesc.textContent = 'A clean, lightning-fast responsive web presence built with Tailwind and modern standards will elevate your digital brand instantly.';
+        }
+      }
+    }
+
+    function prevQuizStep(step) {
+      document.querySelectorAll('.quiz-step').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`quiz-step-${step}`).classList.remove('hidden');
+      const progressBar = document.getElementById('quiz-progress');
+      if (step === 1) progressBar.style.width = '33%';
+      if (step === 2) progressBar.style.width = '66%';
+    }
+
+    function resetQuiz() {
+      document.querySelectorAll('input[name="q1"]').forEach(el => el.checked = false);
+      document.querySelectorAll('input[name="q2"]').forEach(el => el.checked = false);
+      nextQuizStep(1);
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      document.getElementById('form-success-msg').classList.remove('hidden');
+    }
+
+    function resetContactForm() {
+      document.getElementById('contact-form').reset();
+      document.getElementById('form-success-msg').classList.add('hidden');
+    }
+  </script>
+
+
+</body></html>

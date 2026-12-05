@@ -1,0 +1,6 @@
+{
+  "name": "CrissAssist",
+  "description": "CrissAssist — Technical and Digital Operations Virtual Assistant providing workflow automation, technical support, and clean web solutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
